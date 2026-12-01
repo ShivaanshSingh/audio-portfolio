@@ -1,26 +1,234 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --obsidian: #0b0910;
+  --off-white: #f8f7fa;
+  --frosted-plum: rgba(22, 18, 33, 0.72);
+  --frosted-plum-solid: #161221;
+  --plum-border: rgba(183, 148, 244, 0.15);
+  --plum-border-strong: rgba(183, 148, 244, 0.34);
+  --electric-lavender: #9d7bff;
+  --muted-violet: #6e44ff;
+  --analog-glow: #d8b4fe;
+  --alabaster: #f5f3ff;
+  --muted-slate: #948ea3;
+  --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: #0b0910;
+  color: #f5f3ff;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background-color: #0b0910;
+  color: #f5f3ff;
+  overflow-x: clip;
+}
+
+/* Apple-weighted smooth transitions */
+.apple-ease {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Frosted dark plum glass surface */
+.glass-plum {
+  background: rgba(22, 18, 33, 0.74);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(183, 148, 244, 0.15);
+}
+
+/* Subtle analog film-grain overlay (opacity: 0.03) */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Tight Apple display tracking */
+.display-tight {
+  letter-spacing: -0.03em;
+}
+
+/* Live waveform bar animations */
+@keyframes wave-dance {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.wave-bar-active {
+  transform-origin: center;
+  animation: wave-dance 0.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes wave-idle {
+  0%, 100% {
+    transform: scaleY(0.24);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(0.5);
+    opacity: 0.85;
+  }
+}
+
+.wave-bar-idle {
+  transform-origin: center;
+  animation: wave-idle 2.4s ease-in-out infinite;
+}
+
+/* Tape reel spin */
+@keyframes reel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-reel {
+  animation: reel-spin 4.2s linear infinite;
+}
+
+/* ILLO-inspired seamless twirling geometric blocks */
+@keyframes block-twirl-cw {
+  0% {
+    transform: rotate(0deg) scale(1);
+    border-radius: 10px;
+  }
+  25% {
+    transform: rotate(90deg) scale(0.92);
+    border-radius: 22px;
+  }
+  50% {
+    transform: rotate(180deg) scale(1);
+    border-radius: 12px 24px 12px 24px;
+  }
+  75% {
+    transform: rotate(270deg) scale(0.94);
+    border-radius: 24px;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    border-radius: 10px;
+  }
+}
+
+@keyframes block-twirl-ccw {
+  0% {
+    transform: rotate(0deg) scale(1);
+    border-radius: 24px 10px 24px 10px;
+  }
+  50% {
+    transform: rotate(-180deg) scale(0.9);
+    border-radius: 10px 24px 10px 24px;
+  }
+  100% {
+    transform: rotate(-360deg) scale(1);
+    border-radius: 24px 10px 24px 10px;
+  }
+}
+
+@keyframes block-pivot-pulse {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0px) scale(1);
+  }
+  50% {
+    transform: rotate(45deg) translateY(-4px) scale(1.06);
+  }
+}
+
+@keyframes bloom-breathe {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.08) rotate(6deg);
+    opacity: 1;
+  }
+}
+
+.animate-twirl-cw {
+  animation: block-twirl-cw 7.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-twirl-ccw {
+  animation: block-twirl-ccw 8.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-pivot-pulse {
+  animation: block-pivot-pulse 4.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-bloom-breathe {
+  animation: bloom-breathe 5.5s ease-in-out infinite;
+}
+
+/* Retro step buffer animation */
+@keyframes buffer-step {
+  0%, 80%, 100% {
+    opacity: 0.2;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.buffer-step {
+  animation: buffer-step 1s ease-in-out infinite;
+}
+.buffer-step:nth-child(2) {
+  animation-delay: 0.14s;
+}
+.buffer-step:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+/* Weighted scroll reveal with subtle Apple scale bloom */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0px) scale(1);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0910;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(183, 148, 244, 0.25);
+  border-radius: 9999px;
 }

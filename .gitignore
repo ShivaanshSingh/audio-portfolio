@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Custom ignored files
+src/lib/firebase.ts
+src/app/api/
+public/audio/
+firestore.rules
+storage.rules
